@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vojtěch Nečas — obsah pro sociální sítě &amp; weby</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#121214;
+    --bg-alt:#1b1b1f;
+    --bg-card:#1f2024;
+    --line: rgba(243,241,234,0.10);
+    --text:#f3f1ea;
+    --muted:#9a9aa2;
+    --accent:#ff3b5c;
+    --accent-soft: rgba(255,59,92,0.14);
+    --accent2:#ffcb47;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    line-height:1.05;
+  }
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+
+  /* ---- story progress bar (signature element) ---- */
+  .story-progress{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; gap:6px;
+    padding:14px 20px;
+    background:linear-gradient(to bottom, rgba(18,18,20,0.92), rgba(18,18,20,0));
+    pointer-events:none;
+  }
+  .story-progress .seg{
+    flex:1; height:3px; border-radius:3px;
+    background:rgba(243,241,234,0.16);
+    overflow:hidden;
+  }
+  .story-progress .seg i{
+    display:block; height:100%; width:0%;
+    background:var(--accent);
+    transition:width 0.15s linear;
+  }
+  .story-progress .seg.done i{width:100%;}
+
+  .nav-labels{
+    position:fixed; top:26px; left:0; right:0; z-index:99;
+    display:none;
+    justify-content:space-between;
+    padding:0 20px;
+    font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--muted); pointer-events:none;
+  }
+  @media(min-width:720px){
+    .nav-labels{display:flex;}
+  }
+  .nav-labels span{flex:1; text-align:left;}
+
+  section{
+    padding:120px 24px 100px;
+    max-width:1040px;
+    margin:0 auto;
+    position:relative;
+  }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--accent2);
+    font-weight:600;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:''; width:7px; height:7px; border-radius:50%;
+    background:var(--accent); display:inline-block;
+  }
+
+  /* ---- hero ---- */
+  .hero{
+    min-height:100svh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-top:140px;
+    gap:40px;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.3fr 1fr; gap:56px; align-items:center;
+  }
+  @media(max-width:860px){ .hero-grid{grid-template-columns:1fr;} }
+
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 4.4rem);
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--accent);
+  }
+  .hero p.lead{
+    font-size:clamp(1.05rem, 2vw, 1.25rem);
+    color:var(--muted);
+    max-width:46ch;
+    margin-bottom:34px;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--accent); color:#141116;
+    font-weight:700; font-family:'Space Grotesk',sans-serif;
+    padding:16px 28px; border-radius:999px;
+    text-decoration:none;
+    border:1px solid var(--accent);
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); background:#ff5872; }
+  .btn:focus-visible, a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent2); outline-offset:3px;
+  }
+  .btn.ghost{
+    background:transparent; color:var(--text); border:1px solid var(--line);
+  }
+  .btn.ghost:hover{ border-color:var(--accent2); background:rgba(255,203,71,0.08); }
+
+  /* ---- phone mockup with carousel dots (echoes "5 slides" service) ---- */
+  .phone{
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    border-radius:28px;
+    padding:18px;
+    max-width:280px;
+    margin:0 auto;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,0.6);
+  }
+  .phone .screen{
+    aspect-ratio:9/14;
+    border-radius:18px;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255,59,92,0.35), transparent 55%),
+      radial-gradient(circle at 75% 80%, rgba(255,203,71,0.25), transparent 50%),
+      #17171b;
+    position:relative;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:16px;
+    overflow:hidden;
+  }
+  .phone .slide-dots{
+    display:flex; gap:5px; margin-bottom:12px;
+  }
+  .phone .slide-dots i{
+    flex:1; height:3px; background:rgba(255,255,255,0.28); border-radius:3px;
+  }
+  .phone .slide-dots i:nth-child(1){background:var(--text);}
+  .phone .cap{
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px;
+  }
+  .phone .sub{color:var(--muted); font-size:12px; margin-top:4px;}
+
+  /* ---- section headers ---- */
+  .section-head{
+    margin-bottom:56px;
+    max-width:60ch;
+  }
+  .section-head h2{
+    font-size:clamp(1.8rem, 4vw, 2.6rem);
+    margin-bottom:14px;
+  }
+  .section-head p{ color:var(--muted); font-size:1.05rem; }
+
+  /* ---- pricing cards ---- */
+  .cards{
+    display:grid; grid-template-columns:1fr 1fr; gap:22px;
+  }
+  @media(max-width:720px){ .cards{grid-template-columns:1fr;} }
+
+  .card{
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:32px 28px;
+    display:flex; flex-direction:column;
+    position:relative;
+  }
+  .card.highlight{
+    border-color:var(--accent);
+    background:linear-gradient(180deg, var(--accent-soft), var(--bg-card) 40%);
+  }
+  .card .tag{
+    position:absolute; top:24px; right:24px;
+    font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--accent2); font-weight:700;
+  }
+  .card h3{
+    font-size:1.4rem; margin-bottom:6px;
+  }
+  .card .price{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:2.4rem; font-weight:700; color:var(--accent);
+    margin:14px 0 4px;
+  }
+  .card .price span{
+    font-size:1rem; color:var(--muted); font-weight:500; margin-left:6px;
+  }
+  .card .per{ color:var(--muted); font-size:0.9rem; margin-bottom:22px; }
+  .card ul{
+    list-style:none; display:flex; flex-direction:column; gap:12px;
+    margin-bottom:8px;
+  }
+  .card ul li{
+    display:flex; gap:10px; align-items:flex-start;
+    font-size:0.98rem; color:var(--text);
+  }
+  .card ul li::before{
+    content:'';
+    width:6px; height:6px; border-radius:50%;
+    background:var(--accent2);
+    margin-top:8px; flex-shrink:0;
+  }
+
+  /* ---- edits table ---- */
+  .edits{
+    margin-top:36px;
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:8px;
+  }
+  .edits-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 22px;
+    gap:16px;
+  }
+  .edits-row + .edits-row{ border-top:1px solid var(--line); }
+  .edits-row .label{ font-weight:600; }
+  .edits-row .desc{ color:var(--muted); font-size:0.9rem; margin-top:2px;}
+  .edits-row .amt{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; color:var(--accent2);
+    font-size:1.2rem; white-space:nowrap;
+  }
+
+  /* ---- contact ---- */
+  .contact-box{
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:56px 40px;
+    text-align:center;
+  }
+  @media(max-width:600px){ .contact-box{padding:40px 22px;} }
+  .contact-box h2{
+    font-size:clamp(1.8rem, 4vw, 2.6rem);
+    margin-bottom:16px;
+  }
+  .contact-box p{ color:var(--muted); margin-bottom:34px; max-width:48ch; margin-inline:auto; }
+  .contact-links{
+    display:flex; flex-wrap:wrap; gap:16px; justify-content:center;
+  }
+  .contact-links a{
+    font-family:'Space Grotesk',sans-serif; font-weight:600;
+    font-size:1.05rem;
+    padding:16px 26px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:10px;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .contact-links a:hover{ border-color:var(--accent); background:var(--accent-soft); }
+
+  footer{
+    text-align:center;
+    padding:40px 24px 60px;
+    color:var(--muted);
+    font-size:0.85rem;
+  }
+</style>
+</head>
+<body>
+
+  <div class="story-progress" aria-hidden="true">
+    <div class="seg" data-seg="0"><i></i></div>
+    <div class="seg" data-seg="1"><i></i></div>
+    <div class="seg" data-seg="2"><i></i></div>
+    <div class="seg" data-seg="3"><i></i></div>
+  </div>
+  <div class="nav-labels" aria-hidden="true">
+    <span>Start</span><span>Sítě</span><span>Web</span><span>Kontakt</span>
+  </div>
+
+  <!-- HERO -->
+  <section id="s0" class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Vojtěch Nečas</div>
+        <h1>Slajdy, videa a weby,<br>které <em>fungují</em>.</h1>
+        <p class="lead">Starám se o Instagram a Facebook malých firem — píšu a tvořím slajdy i krátká videa — a k tomu jim dělám jednoduché weby. Bez agenturní byrokracie, jenom výsledky.</p>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <a href="#s3" class="btn">Napsat mi →</a>
+          <a href="#s1" class="btn ghost">Co nabízím</a>
+        </div>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="slide-dots">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="cap">Nový příspěvek je venku 🎯</div>
+          <div class="sub">5 slajdů · týdenní obsah</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PACKAGES -->
+  <section id="s1">
+    <div class="section-head">
+      <div class="eyebrow">Sociální sítě</div>
+      <h2>Pravidelný obsah na FB a IG</h2>
+      <p>Každý týden jeden příspěvek o 5 slajdech a jednou za dva týdny krátké video. Vyberte si délku spolupráce.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>Na měsíc</h3>
+        <div class="price">3 000 Kč<span>/ měsíc</span></div>
+        <div class="per">Měsíční spolupráce</div>
+        <ul>
+          <li>1× příspěvek týdně (5 slajdů) na FB/IG</li>
+          <li>1× krátké video za 2 týdny na IG/FB</li>
+          <li>Bez závazku na déle</li>
+        </ul>
+      </div>
+      <div class="card highlight">
+        <div class="tag">Výhodnější</div>
+        <h3>Na 3 měsíce</h3>
+        <div class="price">6 000 Kč<span>/ 3 měsíce</span></div>
+        <div class="per">Vychází na 2 000 Kč měsíčně</div>
+        <ul>
+          <li>1× příspěvek týdně (5 slajdů) na FB/IG</li>
+          <li>1× krátké video za 2 týdny na IG/FB</li>
+          <li>Konzistentní obsah po celé čtvrtletí</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEB PACKAGES -->
+  <section id="s2">
+    <div class="section-head">
+      <div class="eyebrow">Weby</div>
+      <h2>Jednoduchý web, který reprezentuje</h2>
+      <p>Postavím vám web na míru. Cena je za provoz a péči o web na dané období, úpravy navíc podle rozsahu.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>Půl roku</h3>
+        <div class="price">4 000 Kč<span>/ 6 měsíců</span></div>
+        <ul>
+          <li>Vlastní web na míru</li>
+          <li>Web bude naživo na internetu 6 měsíců</li>
+          <li>Drobné i větší úpravy zvlášť dle ceníku</li>
+        </ul>
+      </div>
+      <div class="card highlight">
+        <div class="tag">Výhodnější</div>
+        <h3>Celý rok</h3>
+        <div class="price">6 000 Kč<span>/ 12 měsíců</span></div>
+        <ul>
+          <li>Vlastní web na míru</li>
+          <li>Web bude naživo na internetu 12 měsíců</li>
+          <li>Drobné i větší úpravy zvlášť dle ceníku</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="edits">
+      <div class="edits-row">
+        <div>
+          <div class="label">Menší úprava</div>
+          <div class="desc">Změna barvy, krátká úprava textu apod.</div>
+        </div>
+        <div class="amt">100 Kč</div>
+      </div>
+      <div class="edits-row">
+        <div>
+          <div class="label">Větší úprava</div>
+          <div class="desc">Změna celého stylu webu</div>
+        </div>
+        <div class="amt">500 Kč</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="s3">
+    <div class="contact-box">
+      <div class="eyebrow" style="justify-content:center;">Kontakt</div>
+      <h2>Pojďme na tom začít pracovat</h2>
+      <p>Napište mi na e-mail nebo zavolejte — ozvu se co nejdřív.</p>
+      <div class="contact-links">
+        <a href="mailto:vojtanecas@email.cz">✉ vojtanecas@email.cz</a>
+        <a href="tel:+420775925348">📞 775 925 348</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>Vojtěch Nečas — obsah pro sociální sítě &amp; tvorba webů</footer>
+
+<script>
+  (function(){
+    var sections = ['s0','s1','s2','s3'].map(function(id){ return document.getElementById(id); });
+    var segs = document.querySelectorAll('.story-progress .seg');
+
+    function update(){
+      var scrollY = window.scrollY;
+      var vh = window.innerHeight;
+      var docH = document.documentElement.scrollHeight - vh;
+
+      sections.forEach(function(sec, i){
+        var top = sec.offsetTop;
+        var height = sec.offsetHeight;
+        var segEl = segs[i];
+        var bar = segEl.querySelector('i');
+        var progress;
+        if(scrollY < top){
+          progress = 0;
+        } else if(scrollY >= top + height){
+          progress = 1;
+        } else {
+          progress = (scrollY - top) / height;
+        }
+        bar.style.width = (progress * 100) + '%';
+      });
+    }
+
+    window.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+
+
+
+</body></html>
