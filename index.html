@@ -147,16 +147,21 @@
     box-shadow:0 30px 80px -20px rgba(0,0,0,0.6);
   }
   .phone .screen{
-    aspect-ratio:9/14;
     border-radius:18px;
     background:
       radial-gradient(circle at 30% 20%, rgba(255,59,92,0.35), transparent 55%),
       radial-gradient(circle at 75% 80%, rgba(255,203,71,0.25), transparent 50%),
       #17171b;
     position:relative;
-    display:flex; flex-direction:column; justify-content:flex-end;
-    padding:16px;
+    display:flex; flex-direction:column; justify-content:flex-start;
+    padding:14px;
     overflow:hidden;
+  }
+  .phone .post-img{
+    width:100%; height:auto;
+    border-radius:12px;
+    margin-bottom:16px;
+    box-shadow:0 10px 30px -10px rgba(0,0,0,0.6);
   }
   .phone .slide-dots{
     display:flex; gap:5px; margin-bottom:12px;
@@ -315,6 +320,7 @@
       </div>
       <div class="phone" aria-hidden="true">
         <div class="screen">
+          <img class="post-img" src="profil-instagram.jpg" alt="" width="900" height="539" loading="eager">
           <div class="slide-dots">
             <i></i><i></i><i></i><i></i><i></i>
           </div>
