@@ -324,3 +324,4 @@ footer a:hover{color:var(--text)}
   /* telefon s ukázkovým příspěvkem je na úvodu jen na počítači */
   .hero .phone{display:none}
 }
+.quiz-help{margin-top:14px;padding-left:14px;border-left:3px solid var(--accent2)}

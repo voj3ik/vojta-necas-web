@@ -8,32 +8,36 @@ var REZERVA = 1.2;   // horní hranice odhadu, 1.2 = o 20 % víc
 var OTAZKY = [
   {
     otazka: 'Jak velký web potřebujete?',
+    vysvetleni: 'Stránky jsou jednotlivé části webu, mezi kterými se přepíná v menu. Třeba Úvod, Ceník a Kontakt jsou tři stránky. Když si nejste jistí, vyberte to, co je vám nejblíž.',
     moznosti: [
-      { text: 'Jedna stránka', popis: 'Všechno důležité na jednom místě', cena: 0 },
-      { text: '2 až 4 stránky', popis: 'Třeba úvod, služby a kontakt', cena: 2000 },
-      { text: '5 a více stránek', popis: 'Větší web s více sekcemi', cena: 4000 }
+      { text: 'Jedna stránka', popis: 'Všechno je pod sebou a jen se posouvá dolů. Stačí třeba menší kavárně nebo kadeřnictví.', cena: 0 },
+      { text: '2 až 4 stránky', popis: 'Třeba Úvod, Služby a Kontakt zvlášť. Hodí se, když toho chcete říct víc.', cena: 2000 },
+      { text: '5 a více stránek', popis: 'Třeba když má každá služba svoji vlastní stránku.', cena: 4000 }
     ]
   },
   {
     otazka: 'Co má na webu být navíc?',
+    vysvetleni: 'Kontakty, otevírací doba a ceník tu nejsou, ty na web dám i bez toho. Vybrat můžete víc věcí, nebo nic.',
     vic: true, // dá se vybrat víc možností
     moznosti: [
-      { text: 'Poptávkový formulář', popis: 'Zákazník vám napíše přímo z webu', cena: 500 },
-      { text: 'Rezervace', popis: 'Napojení na rezervační systém', cena: 1000 },
-      { text: 'Fotogalerie', popis: 'Ukázky práce nebo provozovny', cena: 500 },
+      { text: 'Poptávkový formulář', popis: 'Zákazník vyplní jméno a zprávu přímo na webu a vám to přijde na e-mail.', cena: 500 },
+      { text: 'Rezervace', popis: 'Zákazník se z webu dostane do rezervačního systému a vybere si termín.', cena: 1000 },
+      { text: 'Fotogalerie', popis: 'Víc fotek pohromadě, třeba vaše práce nebo provozovna.', cena: 500 },
       { text: 'Něco jiného', popis: 'Probereme spolu, v odhadu to není', cena: 0 }
     ]
   },
   {
     otazka: 'Máte připravené texty?',
+    vysvetleni: 'Myslím tím to, co si lidé na webu přečtou: kdo jste, co nabízíte a proč přijít zrovna k vám.',
     moznosti: [
-      { text: 'Ano, mám je hotové', cena: 0 },
-      { text: 'Mám aspoň body', popis: 'Texty z nich poskládám', cena: 0 },
-      { text: 'Zatím nic nemám', popis: 'Texty vymyslíme spolu', cena: 1000 }
+      { text: 'Ano, mám je hotové', popis: 'Jen je na web vložím.', cena: 0 },
+      { text: 'Mám aspoň body', popis: 'Stačí pár poznámek, texty z nich poskládám.', cena: 0 },
+      { text: 'Zatím nic nemám', popis: 'Nevadí, vymyslíme je spolu.', cena: 1000 }
     ]
   },
   {
     otazka: 'Chcete, abych se o web dál staral?',
+    vysvetleni: 'Postarám se, aby web fungoval, a udělám drobné úpravy, třeba když změníte ceny nebo otevírací dobu. Platí se zvlášť.',
     sprava: true, // neplatí se v ceně webu, ukáže se zvlášť
     moznosti: [
       { text: 'Ano, na rok', popis: '3 600 Kč, vychází na 300 Kč měsíčně', zvlast: 'Správa na 12 měsíců: 3 600 Kč' },
@@ -80,7 +84,8 @@ var OTAZKY = [
     var l = el('legend', '', o.otazka);
     l.tabIndex = -1;
     f.appendChild(l);
-    f.appendChild(el('p', 'quiz-info', 'Otázka ' + (krok + 1) + ' z ' + OTAZKY.length + (o.vic ? '. Vyberte, co chcete, nebo pokračujte dál.' : '')));
+    f.appendChild(el('p', 'quiz-info', 'Otázka ' + (krok + 1) + ' z ' + OTAZKY.length));
+    if (o.vysvetleni) f.appendChild(el('p', 'quiz-help', o.vysvetleni));
     var mriz = el('div', 'quiz-options');
     o.moznosti.forEach(function (m, i) {
       var lab = el('label', 'quiz-option');
