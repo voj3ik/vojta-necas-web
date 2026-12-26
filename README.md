@@ -16,6 +16,7 @@ Obyčejné HTML, CSS a trocha JavaScriptu. Nic se neinstaluje ani nesestavuje.
 | `404.html` | Ukáže se, když někdo otevře neexistující adresu |
 | `css/style.css` | Vzhled všech stránek, barvy jsou hned nahoře |
 | `js/main.js` | Menu, proužky nahoře, telefon na úvodu, zvětšení slajdů |
+| `js/kalkulacka.js` | Dotazník s orientační cenou, otázky a příplatky jsou nahoře |
 | `img/` | Obrázky, slajdy jsou v `img/slajdy/` |
 | `fonts/` | Písma |
 | `googleaccf73f4ef39a764.html` | Ověření pro Google, **nemazat** |
@@ -38,7 +39,7 @@ Netlify sleduje větev `main`. Jakmile se v ní na GitHubu něco změní, web se
 
 Pozor na údaje, které jsou na více místech:
 
-- **Ceny webů:** `weby.html` (i nahoře v `<title>` a `description`) a přehled v `index.html`
+- **Ceny webů a správy:** `weby.html` (i nahoře v `<title>` a `description`), přehled v `index.html` a dotazník v `js/kalkulacka.js`
 - **Ceny sítí:** `socialni-site.html` (i v `description`) a přehled v `index.html`
 - **E-mail a telefon:** menu na každé stránce, `kontakt.html` a konec `index.html`
 

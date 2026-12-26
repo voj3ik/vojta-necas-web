@@ -7,6 +7,7 @@
 @font-face{font-family:'Space Grotesk';src:url('../fonts/space-grotesk.woff2') format('woff2');font-weight:300 700;font-display:swap}
 
 :root{
+  color-scheme:dark;
   --bg:#121214;
   --bg-alt:#1b1b1f;
   --bg-card:#1f2024;
@@ -284,3 +285,43 @@ footer a:hover{color:var(--text)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:36px clamp(36px,6vw,80px)}
 .facts p{color:var(--muted);margin-top:8px;max-width:46ch}
 .photos img{border-radius:24px}
+
+/* ---- zvýrazněná slova v úvodním textu ---- */
+.hl{color:var(--text);font-weight:600;background:linear-gradient(var(--accent2),var(--accent2)) 0 100%/100% 3px no-repeat;padding-bottom:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.js .hl{animation:hl .7s .5s cubic-bezier(.3,.7,.2,1) both}
+@keyframes hl{from{background-size:0 3px}}
+
+/* ---- dotazník s orientační cenou ---- */
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(32px,5vw,72px);align-items:start}
+.quiz .intro{margin:0}
+.quiz-box{background:var(--bg-card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,40px);scroll-margin-top:calc(var(--head) + 16px)}
+.quiz-bars{display:flex;gap:6px;margin-bottom:28px}
+.quiz-bars i{flex:1;height:3px;border-radius:3px;background:rgba(243,241,234,.18)}
+.quiz-bars i.done{background:var(--accent)}
+.quiz fieldset{border:0;min-width:0}
+.quiz legend,.quiz-title{font-family:var(--display);font-weight:700;font-size:clamp(1.35rem,3vw,1.7rem);letter-spacing:-.02em;line-height:1.2}
+.quiz legend:focus,.quiz-title:focus{outline:none}
+.quiz-info{color:var(--muted);margin-top:8px}
+.quiz-options{display:grid;gap:12px;margin-top:22px}
+.quiz-option{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .2s,background .2s}
+.quiz-option:hover{border-color:rgba(243,241,234,.4)}
+.quiz-option:has(:checked){border-color:var(--accent);background:var(--accent-soft)}
+.quiz-option:has(:focus-visible){outline:2px solid var(--accent2);outline-offset:3px}
+.quiz-option input{flex:none;width:20px;height:20px;margin-top:3px;accent-color:var(--accent);outline:none}
+.quiz-option b,.quiz-option small{display:block}
+.quiz-option b{font-weight:600}
+.quiz-option small{font-size:.92rem;color:var(--muted)}
+.quiz-error{color:var(--accent2);font-weight:600;min-height:1.6em;margin-top:12px}
+.quiz .actions{margin-top:12px}
+.quiz-care{font-weight:600}
+.quiz-summary{margin:24px 0;border-top:1px solid var(--line)}
+.quiz-summary div{padding:12px 0;border-bottom:1px solid var(--line)}
+.quiz-summary dt{color:var(--muted);font-size:.92rem}
+.quiz-summary dd{font-weight:600}
+
+@media(max-width:860px){
+  .quiz{grid-template-columns:minmax(0,1fr)}
+  /* telefon s ukázkovým příspěvkem je na úvodu jen na počítači */
+  .hero .phone{display:none}
+}
+.quiz-help{margin-top:14px;padding-left:14px;border-left:3px solid var(--accent2)}
