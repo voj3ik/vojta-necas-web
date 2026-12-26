@@ -143,7 +143,7 @@ section{padding:clamp(56px,8vw,96px) 0}
 .cut-gimbal img{position:absolute;top:8%;left:50%;width:50%;max-width:none;transform:translateX(-42%) rotate(6deg);transform-origin:50% 40%}
 .cut-mic img{width:62%}
 .portrait{aspect-ratio:4/5;width:min(100%,430px);margin-inline:auto}
-.portrait img{position:absolute;bottom:0;left:50%;width:86%;transform:translateX(-50%)}
+.portrait img{position:absolute;bottom:0;left:50%;width:66%;transform:translateX(-50%)}
 .tall{aspect-ratio:4/5;width:min(100%,430px);margin-inline:auto}
 .tall.cut-gimbal img{width:66%;top:7%}
 
