@@ -21,9 +21,17 @@ var OTAZKY = [
     vic: true, // dá se vybrat víc možností
     moznosti: [
       { text: 'Poptávkový formulář', popis: 'Zákazník vyplní jméno a zprávu přímo na webu a vám to přijde na e-mail.', cena: 500 },
-      { text: 'Rezervace', popis: 'Zákazník se z webu dostane do rezervačního systému a vybere si termín.', cena: 1000 },
       { text: 'Fotogalerie', popis: 'Víc fotek pohromadě, třeba vaše práce nebo provozovna.', cena: 500 },
       { text: 'Něco jiného', popis: 'Probereme spolu, v odhadu to není', cena: 0 }
+    ]
+  },
+  {
+    otazka: 'Chcete na webu rezervace?',
+    vysvetleni: 'Zákazník si na webu sám vybere volný termín, třeba u kadeřnice nebo na masáž. Termíny hlídá hotová rezervační služba. Pokud si účtuje poplatky, platí se zvlášť.',
+    moznosti: [
+      { text: 'Ne, rezervace nechci', popis: 'Zákazníci zavolají nebo napíšou.', cena: 0 },
+      { text: 'Ano, rezervační systém už mám', popis: 'Napojím ho na váš nový web.', cena: 500 },
+      { text: 'Ano, ale systém ještě nemám', popis: 'Pomůžu vám ho založit a nastavit a dám ho na web.', cena: 1500 }
     ]
   },
   {
