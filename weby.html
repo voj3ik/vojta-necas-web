@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="js/main.js" defer></script>
+<script src="js/kalkulacka.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -52,6 +53,7 @@
   <div class="menu-panel">
     <nav aria-label="Hlavní menu">
       <ul>
+        <li><a href="index.html">Úvod</a></li>
         <li><a href="weby.html" aria-current="page">Weby</a></li>
         <li><a href="socialni-site.html">Sociální sítě</a></li>
         <li><a href="nataceni.html">Natáčení</a></li>
@@ -96,6 +98,7 @@
           <h3>Vytvoření webu</h3>
           <p class="price">od 4&nbsp;000&nbsp;Kč <small>jednorázově</small></p>
           <p class="muted">Cena podle rozsahu, přesnou částku se dozvíte předem.</p>
+          <p style="margin-top:14px"><a class="link" href="#kalkulacka">Spočítat orientační cenu</a></p>
         </div>
         <ul class="dots">
           <li>Web na míru</li>
@@ -138,7 +141,7 @@
       <li><h3>Připomínky</h3><p>Řeknete mi, co změnit. Dvě kola úprav jsou v ceně.</p></li>
       <li><h3>Spuštění</h3><p>Po vašem schválení a doplacení web zveřejním.</p></li>
     </ol>
-    <p class="note">Obvykle je hotovo do 4 týdnů od dodání všech podkladů a zaplacení zálohy.</p>
+    <p class="note">Obvykle je hotovo do 2 týdnů od dodání všech podkladů a zaplacení zálohy.</p>
   </div>
 </section>
 
@@ -210,15 +213,16 @@
   </div>
 </section>
 
-<!-- VÝZVA -->
-<section>
-  <div class="wrap">
-    <div class="cta reveal">
-      <div>
-        <h2>Chcete vědět, kolik by stál váš web?</h2>
-        <p>Napište mi pár vět o své firmě. Domluvíme se na nezávazném hovoru, zabere asi 15 minut.</p>
-      </div>
-      <a class="btn" href="kontakt.html">Napsat mi</a>
+<!-- DOTAZNÍK S ORIENTAČNÍ CENOU (otázky a ceny jsou v js/kalkulacka.js) -->
+<section id="kalkulacka" class="alt">
+  <div class="wrap quiz">
+    <div class="intro">
+      <h2>Kolik by stál váš web?</h2>
+      <p>Odpovězte na čtyři krátké otázky a hned uvidíte přibližnou cenu. Je jen orientační, přesnou si řekneme na nezávazném hovoru, který zabere asi 15 minut.</p>
+    </div>
+    <div class="quiz-box" id="kalkulacka-obsah">
+      <p>Napište mi pár vět o své firmě a cenu vám odhadnu sám.</p>
+      <div class="actions"><a class="btn" href="kontakt.html">Napsat mi</a></div>
     </div>
   </div>
 </section>
@@ -229,6 +233,7 @@
   <div class="wrap">
     <p><b>Vojtěch Nečas</b><br>Weby, obsah na sociální sítě a natáčení</p>
     <ul>
+      <li><a href="index.html">Úvod</a></li>
       <li><a href="weby.html">Weby</a></li>
       <li><a href="socialni-site.html">Sociální sítě</a></li>
       <li><a href="nataceni.html">Natáčení</a></li>
