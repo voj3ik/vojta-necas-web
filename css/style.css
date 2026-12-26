@@ -48,8 +48,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---- hlavička: proužky ve stylu Stories, jméno, menu ---- */
 .head{position:fixed;inset:0 0 auto;z-index:100;height:var(--head);background:var(--bg);padding:12px clamp(20px,4vw,40px) 0}
 .progress{display:flex;gap:6px;height:3px}
-.progress i{flex:1;border-radius:3px;background:rgba(243,241,234,.18);overflow:hidden}
-.progress i::after{content:'';display:block;height:100%;background:var(--accent);transform:scaleX(var(--p,0));transform-origin:left}
+/* Výplň je pozadí proužku, ne prvek uvnitř: Safari na iPhonu po zmenšujícím se prvku nechávalo zbytky. */
+.progress i{flex:1;border-radius:3px;background:linear-gradient(var(--accent),var(--accent)) 0 0/calc(var(--p,0)*100%) 100% no-repeat rgba(243,241,234,.18)}
 .head-row{display:flex;justify-content:space-between;align-items:center;height:60px}
 .brand{font-family:var(--display);font-weight:700;font-size:1.1rem;letter-spacing:-.01em;text-decoration:none;padding:10px 0}
 .burger{position:relative;width:48px;height:48px;margin-right:-10px;display:grid;place-items:center}
@@ -95,12 +95,11 @@ section{padding:clamp(56px,8vw,96px) 0}
 .phone{width:min(100%,330px);margin-inline:auto;background:var(--bg-alt);border:1px solid var(--line);border-radius:36px;padding:14px;box-shadow:0 40px 90px -30px #000}
 .phone-screen{position:relative;border-radius:24px;overflow:hidden;background:#0c0c0e}
 .story-bars{display:flex;gap:5px;padding:12px 12px 10px}
-.story-bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
-.story-bars i::after{content:'';display:block;height:100%;background:var(--text);transform:scaleX(0);transform-origin:left}
-.story-bars i.done::after{transform:none}
-.story-bars i.now::after{animation:fill 4s linear forwards}
-.paused .story-bars i.now::after{animation-play-state:paused}
-@keyframes fill{to{transform:none}}
+.story-bars i{flex:1;height:3px;border-radius:3px;background:linear-gradient(var(--text),var(--text)) 0 0/0 100% no-repeat rgba(255,255,255,.25)}
+.story-bars i.done{background-size:100% 100%}
+.story-bars i.now{animation:fill 4s linear forwards}
+.paused .story-bars i.now{animation-play-state:paused}
+@keyframes fill{to{background-size:100% 100%}}
 .story-slides{position:relative;aspect-ratio:4/5}
 .story-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
 .story-slides img.now{opacity:1}
