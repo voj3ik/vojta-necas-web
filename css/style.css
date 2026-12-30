@@ -332,3 +332,8 @@ footer .legal{flex-basis:100%;font-size:.85rem}
   .hero .phone{display:none}
 }
 .quiz-help{margin-top:14px;padding-left:14px;border-left:3px solid var(--accent2)}
+
+/* ---- růžově podtržené nadpisy na podstránkách (úvod je bez nich) ---- */
+.sub h1,.sub h2{line-height:1.3;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:4px;text-underline-offset:.24em;text-decoration-skip-ink:none}
+.sub h2{text-decoration-thickness:3px}
+.sub .cta h2{text-decoration-color:var(--ink)} /* na růžovém poli by růžová čára nebyla vidět */
