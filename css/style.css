@@ -247,6 +247,8 @@ footer b{color:var(--text);font-family:var(--display)}
 footer ul{display:flex;flex-wrap:wrap;gap:4px 22px}
 footer a{display:inline-block;padding:6px 0;text-decoration:none;transition:color .2s}
 footer a:hover{color:var(--text)}
+/* malé odkazy úplně dole: ochrana údajů a storno */
+footer .legal{flex-basis:100%;font-size:.85rem}
 
 /* ---- jemné animace (jen když je zapnutý JavaScript) ---- */
 @view-transition{navigation:auto}
@@ -283,6 +285,12 @@ footer a:hover{color:var(--text)}
 /* ---- O mně ---- */
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:36px clamp(36px,6vw,80px)}
 .facts p{color:var(--muted);margin-top:8px;max-width:46ch}
+.facts h2{font-size:1.3rem;line-height:1.2;padding-bottom:9px;border-bottom:2px solid var(--accent)}
+.facts h2 + p{margin-top:14px}
+.ruled{width:fit-content;padding-bottom:.16em;border-bottom:4px solid var(--accent)}
+.facts ul{color:var(--muted)}
+.facts ul,.facts ul + p{margin-top:12px}
+.facts strong{color:var(--text)}
 .photos img{border-radius:24px}
 
 /* ---- zvýrazněná slova v úvodním textu ---- */
