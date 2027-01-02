@@ -13,6 +13,8 @@ Obyčejné HTML, CSS a trocha JavaScriptu. Nic se neinstaluje ani nesestavuje.
 | `portfolio.html` | Ukázky webů a příspěvků |
 | `o-mne.html` | O mně |
 | `kontakt.html` | Kontakt |
+| `ochrana-udaju.html` | Ochrana osobních údajů, odkaz je úplně dole na každé stránce |
+| `storno.html` | Storno podmínky, co se zálohou při zrušení, odkaz je úplně dole na každé stránce |
 | `404.html` | Ukáže se, když někdo otevře neexistující adresu |
 | `css/style.css` | Vzhled všech stránek, barvy jsou hned nahoře |
 | `js/main.js` | Menu, proužky nahoře, telefon na úvodu, zvětšení slajdů |
